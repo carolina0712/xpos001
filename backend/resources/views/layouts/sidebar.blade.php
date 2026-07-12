@@ -81,7 +81,32 @@
             @endforeach
         </nav>
 
-        <!-- Placeholder for user block (PR #4) -->
-        <div class="mt-auto"></div>
+        <!-- User block -->
+        <div class="mt-auto border-t border-gray-200 p-4">
+            <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 font-semibold">
+                    @php
+                        $nameParts = explode(' ', trim(Auth::user()->name));
+                        $initials = '';
+                        if (count($nameParts) >= 2) {
+                            $firstInitial = strtoupper(substr($nameParts[0], 0, 1));
+                            $lastInitial = strtoupper(substr(end($nameParts), 0, 1));
+                            $initials = $firstInitial . $lastInitial;
+                        } else {
+                            $initials = strtoupper(substr($nameParts[0], 0, 2));
+                        }
+                    @endphp
+                    <span class="text-sm">{{ $initials }}</span>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <p class="truncate text-sm font-medium text-gray-900">{{ Auth::user()->name }}</p>
+                    <p class="truncate text-xs text-gray-500">{{ Auth::user()->email }}</p>
+                </div>
+            </div>
+            <form method="POST" action="{{ route('logout') }}" class="mt-3">
+                @csrf
+                <button type="submit" class="text-sm text-gray-700 hover:text-gray-900">Log out</button>
+            </form>
+        </div>
     </aside>
 </div>
