@@ -1,4 +1,7 @@
-<div x-data="{ open: false }">
+<div x-data="{ open: false }" @keydown.escape.window="open = false">
+    <!-- Mobile backdrop overlay (visible only when drawer is open) -->
+    <div x-show="open" @click="open = false" class="fixed inset-0 z-20 bg-black/40 md:hidden"></div>
+
     <!-- Hamburger toggle (mobile only) -->
     <button @click="open = true" class="fixed top-4 left-4 z-40 md:hidden" aria-label="Open sidebar">
         <svg class="h-6 w-6 text-gray-700" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
