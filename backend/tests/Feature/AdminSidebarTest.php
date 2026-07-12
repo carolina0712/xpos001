@@ -160,9 +160,10 @@ class AdminSidebarTest extends TestCase
         $response->assertOk();
 
         // REQ-3: Each of the 12 nav links MUST contain an inline SVG with viewBox
+        // plus 2 sidebar UI SVGs (hamburger toggle + close button) = 14 total
         // Count all occurrences of viewBox="0 0 24 24" (one per icon)
         $svgCount = substr_count($response->content(), 'viewBox="0 0 24 24"');
-        $this->assertEquals(12, $svgCount, 'Expected exactly 12 heroicon SVGs (one per nav link)');
+        $this->assertEquals(14, $svgCount, 'Expected exactly 14 heroicon SVGs (12 nav links + 2 sidebar UI icons)');
 
         // Verify they are all outline-style Heroicons
         $response->assertSee('stroke="currentColor"', false);
